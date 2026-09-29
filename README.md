@@ -1,2 +1,5 @@
-# development-mobile-application
-Development Mobile Application "Moscow Polytech University"
+# Дисциплина: Разработка мобильных приложений
+|Имя|Группа|
+|:---:|:------:|
+| Леоненко Роман Александрович | 241-3211 |
+
