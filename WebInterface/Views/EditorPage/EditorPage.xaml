@@ -1,0 +1,105 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"     xmlns:local="clr-namespace:WebInterface.Views.Editor.Components"
+  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F4F6FA" x:Class="WebInterface.Views.Editor.EditorPage">
+    <Grid RowDefinitions="*,Auto,Auto" Padding="20,12" RowSpacing="10">
+        <Grid x:Name="Settings" ColumnDefinitions="*,360" ColumnSpacing="16">
+            <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <Label x:Name="CountLabel" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="Выбрать всё" Clicked="All"/>
+                    <Button Grid.Column="2" Text="Снять" Clicked="None" BackgroundColor="#E4E5FA" TextColor="#413B85"/>
+                </Grid>
+                <CollectionView Grid.Row="1" x:Name="FilesContainer" SelectionMode="Multiple" SelectionChanged="Selection">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" VerticalItemSpacing="8"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="8" RowDefinitions="104,Auto,Auto">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal"><VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="White"/>
+                                        </VisualState.Setters></VisualState>
+                                        <VisualState Name="Selected"><VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#DAD6FF"/>
+                                        </VisualState.Setters></VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Image Source="{Binding FullName}" Aspect="AspectFit" InputTransparent="True"/>
+                                <Label Grid.Row="1" Text="{Binding OutputName}" LineBreakMode="TailTruncation" HorizontalTextAlignment="Center"/>
+                                <Label Grid.Row="2" Text="{Binding Extension}" HorizontalTextAlignment="Center" FontSize="12" TextColor="#595680"/>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Имя копии…" Clicked="Rename" CommandParameter="{Binding .}"/>
+                                        <MenuFlyoutItem Text="Убрать из списка" Clicked="Remove" CommandParameter="{Binding .}"/>
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+            <Border Grid.Column="1" Stroke="#DCE1EC" StrokeShape="RoundRectangle 14" BackgroundColor="White">
+                <ScrollView>
+                    <VerticalStackLayout Padding="16" Spacing="8">
+                        <Label Text="Размер и поворот" FontSize="18" FontAttributes="Bold"/>
+                        <Label Text="Вписать в рамку, px · 0 — без ограничения" FontSize="12"/>
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                            <Entry x:Name="MaxW" Placeholder="Ширина" Keyboard="Numeric"/>
+                            <Entry Grid.Column="1" x:Name="MaxH" Placeholder="Высота" Keyboard="Numeric"/>
+                            <Picker Grid.Column="2" x:Name="Angle" Title="Поворот"/>
+                        </Grid>
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="Mirror"/><Label Text="Зеркально" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1" Color="#E4E6F0"/>
+                        <Label Text="Формат копий" FontSize="18" FontAttributes="Bold"/>
+                        <Picker x:Name="Format" SelectedIndexChanged="FormatChanged"/>
+                        <Grid x:Name="JpegPanel" ColumnDefinitions="*,80">
+                            <Label Text="Качество JPEG (1–100)" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="Quality" Keyboard="Numeric" Text="90"/>
+                        </Grid>
+                        <VerticalStackLayout x:Name="TiffPanel">
+                            <Label Text="Сжатие TIFF" FontAttributes="Bold"/>
+                            <HorizontalStackLayout Spacing="25">
+                                <RadioButton x:Name="Lzw" Content="LZW" GroupName="Codec" IsChecked="True"/>
+                                <RadioButton x:Name="Zip" Content="ZIP" GroupName="Codec"/>
+                                <RadioButton x:Name="Raw" Content="Без сжатия" GroupName="Codec"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <BoxView HeightRequest="1" Color="#E4E6F0"/>
+                        <Label Text="Сохранение" FontSize="18" FontAttributes="Bold"/>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <local:OutputDirectoryInput x:Name="OutputDirectory" Placeholder="Папка для копий"/>
+                            <Button Grid.Column="1" Text="Обзор" Clicked="Browse"/>
+                        </Grid>
+                        <Entry x:Name="Prefix" Placeholder="Префикс имени (необязательно)"/>
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="Preserve" IsChecked="True"/>
+                            <Label Text="Сохранить дату и время" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                        <Grid ColumnDefinitions="*,*,80">
+                            <Label Grid.Column="0" Text="Параллельных задач (1–32)" x:Name="CuncurrentTaskLabel" VerticalOptions="Center"/>
+                            <Label Grid.Column="1"  Text="{Binding Value, Source={x:Reference ConcurrentTaskAmount}}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Stepper Grid.Column="2" x:Name="ConcurrentTaskAmount"  Value="1"  Increment="1" Minimum="1"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                <Label x:Name="Status" Text="Оригиналы останутся без изменений."/>
+                <ProgressBar x:Name="Bar" ProgressColor="#5847CC"/>
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Остановить" x:Name="StopButton" IsVisible="False" Clicked="Stop"/>
+            <Button Grid.Column="2" Text="Обработать" x:Name="RunButton" Clicked="Run"/>
+        </Grid>
+        <CollectionView Grid.Row="2" x:Name="Log" HeightRequest="115" IsVisible="False">
+            <CollectionView.ItemTemplate>
+                <DataTemplate><Label Text="{Binding .}" Padding="4" FontSize="13"/></DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

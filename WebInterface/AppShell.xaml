@@ -1,0 +1,17 @@
+<Shell x:Class="WebInterface.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       FlyoutBehavior="Disabled" Title="WebInterface"
+       NavBarIsVisible="False">
+    <TabBar x:Name="Sections">
+        <Tab x:Name="ImagesTab" Title="Изображения">
+            <ShellContent x:Name="MainContentPage" Title="Изображения" Route="MainPage"/>
+        </Tab>
+        <Tab x:Name="EditorTab" Title="Редактор изображений" IsEnabled="False">
+            <ShellContent x:Name="EditorContentPage" Title="Редактор изображений" Route="EditorPage"/>
+        </Tab>
+        <Tab Title="Отчёт">
+            <ShellContent x:Name="ReportContentPage" Title="Отчёт" Route="ReportPage"/>
+        </Tab>
+    </TabBar>
+</Shell>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FileValidator/FileValidator.csproj" />
+  <Project Path="WebInterface/WebInterface.csproj" />
+<Project Path="Batch/Batch.csproj"/><Project Path="Cli/Cli.csproj"/></Solution>

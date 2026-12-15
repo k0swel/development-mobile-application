@@ -1,0 +1,23 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WebInterface.Views.ReportPage" Title="Отчёт" BackgroundColor="#F4F6FA">
+    <Grid Padding="24" RowDefinitions="Auto,Auto,*" RowSpacing="14">
+        <Label Text="Результаты обработки" FontAttributes="Bold" FontSize="26"/>
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="#E4E5FA" Padding="16" StrokeShape="RoundRectangle 12">
+            <VerticalStackLayout Spacing="6">
+                <Label x:Name="Summary" Text="Запустите обработку во вкладке редактора" FontAttributes="Bold" FontSize="17"/>
+                <Label Text="Исходный объём -> итоговый объём   ;   Доля от исходного   ;   Время" TextColor="#484579"/>
+            </VerticalStackLayout>
+        </Border>
+        <CollectionView Grid.Row="2" x:Name="Rows" EmptyView="Нет обработанных файлов">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Spacing="4" Padding="14" BackgroundColor="White" Margin="0,0,0,6">
+                        <Label Text="{Binding .}" FontAttributes="Bold"/>
+                        <Label Text="{Binding Target}" TextColor="#535E73" LineBreakMode="CharacterWrap"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

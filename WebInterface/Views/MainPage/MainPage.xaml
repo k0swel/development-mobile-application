@@ -1,0 +1,33 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F4F6FA" x:Class="WebInterface.Views.MainPage" Title="01   /   Импорт">
+    <Grid Padding="30,22" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16" MaximumWidthRequest="1100">
+        <Label Text="Выберите изображения" FontSize="28" FontAttributes="Bold"/>
+        <Border Grid.Row="1" x:Name="DragContainer" BackgroundColor="#EBEAFE" Stroke="#9387E8"
+                StrokeDashArray="5,4" StrokeShape="RoundRectangle 16" Padding="18">
+            <Border.GestureRecognizers>
+                <DropGestureRecognizer AllowDrop="True" Drop="DropFiles" DragOver="Over" DragLeave="Leave"/>
+            </Border.GestureRecognizers>
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="Перетащите файлы сюда" FontSize="19" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="JPEG   /   PNG   /   BMP   /   TIFF" HorizontalOptions="Center" TextColor="#595680"/>
+                <Button Text="Добавить файлы…" Clicked="Pick" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding files.files}" EmptyView="Список пока пуст">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" Padding="12,7" Margin="0,0,0,4" BackgroundColor="White">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding FullName}" FontSize="12" TextColor="#596479" LineBreakMode="MiddleTruncation"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Убрать" Clicked="Remove" BackgroundColor="#EEF0FA" TextColor="#483D94"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
+            <Label x:Name="CountLabel" VerticalOptions="Center" Text="Добавлено файлов: 0"/>
+        </Grid>
+    </Grid>
+</ContentPage>
