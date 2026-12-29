@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WebInterface.Views.MainPage">
+
+    <ScrollView MaximumWidthRequest="700">
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            x:Name="root">
+            <ContentView>
+                <Border x:Name="DragContainer" Stroke="Grey" StrokeThickness="2" StrokeDashArray="5,5" Padding="30" MinimumHeightRequest="30" HorizontalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <DropGestureRecognizer AllowDrop="True" Drop="dropToArea" DragOver="overDropArea" DragLeave="leaveDropArea" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource Headline}"  x:Name="PrimaryTextLabel" LineBreakMode="WordWrap">
+                            Переместите сюда ваши изображения
+                        </Label>
+                        <Label Style="{StaticResource SubHeadline}" FontSize="15"  x:Name="SubTextLabel" LineBreakMode="WordWrap" >
+                            Файлы, которые не содержат изображение, будут отброшены.
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+            </ContentView>
+            <ContentView>
+                <!--
+               <Border x:Name="filePathBorder" HorizontalOptions="Center" MaximumWidthRequest="900" MinimumHeightRequest="30">
+                -->
+                    <CollectionView x:Name="FilesContainer" ItemsSource="{Binding files.files}" MaximumWidthRequest="1200" MaximumHeightRequest="500">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,*,*,Auto" Padding="0,0,20,0">
+
+                                    <Border Grid.Column="0">
+                                        <Label Text="{Binding Name}"
+               VerticalTextAlignment="Center"
+               HorizontalTextAlignment="Center" ToolTipProperties.Text="Имя файла" />
+                                    </Border>
+
+                                    <Border Grid.Column="1">
+                                        <Label Text="{Binding FullName}"
+               VerticalTextAlignment="Center"
+               HorizontalTextAlignment="Center" ToolTipProperties.Text="Путь файла"   />
+                                    </Border>
+
+                                    <Border Grid.Column="2">
+                                        <Label Text="{Binding Extension}"
+               VerticalTextAlignment="Center"
+               HorizontalTextAlignment="Center" ToolTipProperties.Text="Расширение файла" />
+                                    </Border>
+                                <Border Grid.Column="3">
+                                    <ImageButton
+                                        Source="remove_icon.png"
+                                        Aspect="AspectFit"
+                                        WidthRequest="30" CommandParameter="{Binding FullName}"
+                                        HeightRequest="30" Clicked="onClickRemoveButton"
+                                         />
+                                </Border>
+
+                            </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                <!--
+                </Border>
+                -->
+            </ContentView>
+            <ContentView>
+                <Button Text="Продолжить" Clicked="SubmitFilesButton"/>
+            </ContentView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

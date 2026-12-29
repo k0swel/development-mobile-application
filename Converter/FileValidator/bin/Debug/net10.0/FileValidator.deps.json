@@ -1,0 +1,42 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "FileValidator/1.0.0": {
+        "dependencies": {
+          "File.TypeChecker": "4.4.0"
+        },
+        "runtime": {
+          "FileValidator.dll": {}
+        }
+      },
+      "File.TypeChecker/4.4.0": {
+        "runtime": {
+          "lib/netstandard2.0/FileTypeChecker.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "FileTypeChecker.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FileValidator/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "File.TypeChecker/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kjW10gK00KPop0H/NSnsIKBzyG777ZiTlJq9/SQPxb7r070OXsxbHFIVMN3xbZqzVmlToE0IbLWORGvge3rKIQ==",
+      "path": "file.typechecker/4.4.0",
+      "hashPath": "file.typechecker.4.4.0.nupkg.sha512"
+    }
+  }
+}

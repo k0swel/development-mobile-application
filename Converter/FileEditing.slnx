@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FileValidator/FileValidator.csproj" />
+  <Project Path="WebInterface/WebInterface.csproj" />
+</Solution>

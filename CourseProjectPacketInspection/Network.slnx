@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="App/App.csproj" Id="35ef43e5-d0de-46ce-8b21-ebfb605ed930" />
+  <Project Path="InterpretatorFilter/InterpretatorFilter.csproj" Id="be21e7a7-e427-463b-b381-e0bc96178c54" />
+  <Project Path="Network/Network.csproj" />
+  <Project Path="PcapReader/PcapReader.csproj" Id="ee5555ab-edcb-47e1-a8a8-4fb0fe3f717f" />
+</Solution>

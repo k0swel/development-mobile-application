@@ -1,0 +1,114 @@
+﻿<ContentPage x:Class="App.View.PacketAnalyzer"
+             Title="PacketAnalyzer"
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:App.Controls">
+    <ContentPage.Resources>
+        <Style x:Key="ByteCell" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Style.Triggers>
+                <DataTrigger TargetType="Border" Binding="{Binding Field.Active}" Value="True">
+                    <Setter Property="BackgroundColor" Value="#494949"/>
+                </DataTrigger>
+                <DataTrigger TargetType="Border" Binding="{Binding IsHovered}" Value="True">
+                    <Setter Property="BackgroundColor" Value="#646464"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentPage.Resources>
+    <ContentPage.MenuBarItems>
+        <MenuBarItem  Text="Файл">
+            <MenuFlyoutItem Text="Сохранить" Clicked="SavePacketsToFile"/>
+        </MenuBarItem>
+        <MenuBarItem  Text="Справка">
+            <MenuFlyoutItem Text="О программе" Command="{Binding AboutCommand}"/>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+    <Grid Margin="20,12" RowDefinitions="Auto,3*,2*" RowSpacing="8" ColumnDefinitions="*">
+        <Grid Grid.Row="0" ColumnDefinitions="50*, 50*" VerticalOptions="Start"  MaximumHeightRequest="50">
+            <controls:FilterInput Grid.Column="0" ElementsOfInput="{Binding Operators}" x:Name="InputField" ClickedApply="Button_Clicked_Apply_BPF" ClickedCancel="Button_Clicked_Cancel_BPF"/>
+            <FlexLayout Grid.Column="1" Direction="Row" JustifyContent="End">
+                <controls:PauseButton ToolTipProperties.Text="Приостановить захват пакетов" x:Name="StopCapturingButton" Clicked="handler_stop_button"/>
+                <controls:ContinueButton ToolTipProperties.Text="Продолжить захват пакетов" x:Name="ContinueCapturingButton" Clicked="handler_continue_button" IsVisible="False"/>
+            </FlexLayout>
+        </Grid>
+        <controls:PacketTable Grid.Row="1" x:Name="PacketTableView" ItemsSource="{Binding VisiblePackets}" />
+        <Border Grid.Row="2" Stroke="#505050" BackgroundColor="#222222"
+                BindingContext="{Binding SelectedItem, Source={x:Reference PacketTableView}}">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <Grid ColumnDefinitions="92,330,*" Padding="12,5" BackgroundColor="#353535">
+                    <Label Text="Смещение" TextColor="#CCCCCC" FontSize="12"/>
+                    <Label Grid.Column="1" Text="HEX" TextColor="White" FontSize="12"/>
+                    <Label Grid.Column="2" Text="ASCII" TextColor="#CCCCCC" FontSize="12"/>
+                    <Label Grid.ColumnSpan="3" HorizontalOptions="End" Text="{Binding HexTitle}"
+                           TextColor="#DDDDDD" FontSize="12"/>
+                </Grid>
+                <HorizontalStackLayout Grid.Row="1" Padding="12,3" Spacing="18"
+                                       BindableLayout.ItemsSource="{Binding Layers}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding Caption}" TextColor="{Binding Tint}" FontSize="12"
+                                   FontFamily="{OnPlatform WinUI=Consolas, Default=Menlo}"/>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+                <CollectionView x:Name="HexDump" Grid.Row="2" ItemsSource="{Binding HexRows}" BindingContextChanged="OnPacketChanged" SelectionMode="None"
+                                ItemSizingStrategy="MeasureFirstItem" BackgroundColor="#222222"
+                                EmptyView="Выберите пакет в таблице">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="92,330,*" Padding="12,0,0,0">
+                                <Grid.Resources>
+                                    <Style TargetType="Label">
+                                        <Setter Property="FontFamily" Value="{OnPlatform WinUI=Consolas, Default=Menlo}"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="LineBreakMode" Value="NoWrap"/>
+                                    </Style>
+                                </Grid.Resources>
+                                <Label Text="{Binding Offset}" TextColor="#ACACAC"/>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="3"
+                                                       BindableLayout.ItemsSource="{Binding Hex}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ByteCell}">
+                                                <Border.GestureRecognizers>
+                                                    <PointerGestureRecognizer PointerEntered="MouseOverHexSymbol"
+                                                                              PointerExited="MouseExitHexSymbol"/>
+                                                </Border.GestureRecognizers>
+                                                <Label Text="{Binding Symbol}" TextColor="{Binding Tint}" InputTransparent="True"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Grid.Column="2" Margin="5,0,0,0" Spacing="0"
+                                                       BindableLayout.ItemsSource="{Binding Hex}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ByteCell}" WidthRequest="9">
+                                                <Border.GestureRecognizers>
+                                                    <PointerGestureRecognizer PointerEntered="MouseOverHexSymbol"
+                                                                              PointerExited="MouseExitHexSymbol"/>
+                                                </Border.GestureRecognizers>
+                                                <Label InputTransparent="True" Text="{Binding Ascii}" TextColor="{Binding Tint}" HorizontalTextAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Grid Grid.Row="3" ColumnDefinitions="190,*" BackgroundColor="#353535" Padding="8,0" ColumnSpacing="12">
+                    <Picker x:Name="FieldPicker" Title="Поля пакета" ItemsSource="{Binding Fields}"
+                            ItemDisplayBinding="{Binding Caption}" SelectedIndexChanged="OnFieldSelected"
+                            FontSize="12" TextColor="White" TitleColor="#DDDDDD" />
+                    <Label x:Name="FieldInfo" Grid.Column="1" VerticalOptions="Center" FontSize="12"
+                           TextColor="#F2F2F2" LineBreakMode="TailTruncation"
+                           Text="Наведите курсор на байт или выберите поле"/>
+                </Grid>
+            </Grid>
+        </Border>
+        
+    </Grid>
+</ContentPage>

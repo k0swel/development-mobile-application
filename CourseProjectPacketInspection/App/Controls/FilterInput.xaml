@@ -1,0 +1,42 @@
+<ContentView
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:App.Controls"
+    xmlns:zoft="http://zoft.MauiExtensions/Controls"
+
+             x:Class="App.Controls.FilterInput">
+    <Grid RowDefinitions="*" ColumnDefinitions="8*,*,*">
+        <Border x:Name="Border" Grid.Column="0" Stroke="Black" StrokeThickness="4">
+            <zoft:AutoCompleteEntry
+                Placeholder="Введите BPF фильтр"
+                ItemsSource="{Binding ElementShow}"
+                            x:Name="Input" TextChanged="TextChanged"/>
+        </Border>
+        <ImageButton Source="cancel_svgrepo_com.png" ToolTipProperties.Text="Очистить фильтрацию пакетов" Padding="10" Grid.Column="1"  Margin="2,0,2,0" BackgroundColor="#eea0a0" BorderColor="Black" BorderWidth="4" CornerRadius="4" Clicked="Button_Clicked_Clear_Filter">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="1"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Grey"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#d25656"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </VisualStateManager.VisualStateGroups>
+        </ImageButton>
+        <controls:BtnLookup Grid.Column="2" Clicked="OnInnerButtonClicked" ToolTipProperties.Text="Начать фильтрацию пакетов">
+            
+        </controls:BtnLookup>
+    </Grid>
+</ContentView>

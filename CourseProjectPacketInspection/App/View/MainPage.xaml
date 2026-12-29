@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:App.Controls"
+             x:Class="App.MainPage">
+    <ContentPage.MenuBarItems>
+        <MenuBarItem  Text="Файл">
+            <MenuFlyoutItem Text="Открыть" Clicked="OpenFileEventHandler"/>
+        </MenuBarItem>
+        <MenuBarItem  Text="Справка">
+            <MenuFlyoutItem Text="О программе" Command="{Binding AboutCommand}"/>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <Grid ColumnDefinitions="1*,8*,1*"
+      RowDefinitions="4*,Auto,6*">
+
+        <VerticalStackLayout Grid.Column="1"
+                         Grid.Row="1"
+                         Spacing="25"
+                         HorizontalOptions="Fill">
+
+            <Label Text="Выберите устройство"/>
+
+            <Border HorizontalOptions="Fill">
+
+                <CollectionView SelectionMode="Single"
+                            ItemsSource="{Binding NetworkDevices}"
+                            SelectedItem="{Binding SelectedDevice}"
+                            HeightRequest="200"
+                            HorizontalOptions="Fill" x:Name="CollectionDevices">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Grid Padding="15,8"
+                              ColumnDefinitions="Auto,*"
+                              ColumnSpacing="15">
+
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+
+                                        <VisualState Name="Normal">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor"
+                                                    Value="Transparent"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor"
+                                                    Value="Blue"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <Label Grid.Column="0"
+                                   Text="{Binding Name}"
+                                   FontSize="12"
+                                   VerticalOptions="Center"/>
+
+                                <FlexLayout Grid.Column="1"
+                                        Direction="Row"
+                                        JustifyContent="End"
+                                        AlignItems="Center"
+                                        HorizontalOptions="Fill">
+                                    <Label>
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding CurrentSpeed}" FontSize="10"/>
+                                                <Span Text=" кбит/сек " FontSize="10"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <Label Text="{Binding IpAddress[0].Address}"
+                                       FontSize="12"
+                                       TextColor="GreenYellow"
+                                           VerticalOptions="Center"
+                                           Margin="10,0,0,0"/>
+
+                                </FlexLayout>
+
+                            </Grid>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </Border>
+
+            <Button Text="Продолжить"
+                HorizontalOptions="End"
+                BackgroundColor="GreenYellow" Command="{Binding ContinueCommand}"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

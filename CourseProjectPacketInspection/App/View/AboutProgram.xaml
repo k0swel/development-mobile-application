@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.View.AboutProgram"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="О программе">
+    <VerticalStackLayout>
+        <Image Source="mpu_logo.png" HorizontalOptions="Center" WidthRequest="300" Margin="0,30,0,0"/>
+        <Label Text="Анализатор сетевых пакетов" HorizontalOptions="Center"/>
+        <Grid RowDefinitions="*,*,*,*" Margin="10,0,0,0">
+            <Label Grid.Row="0" Text="Version 1.0.0" Margin="0,50,0,0"/>
+            <Label Grid.Row="1"  Text="Программа была разработана в рамках курсовой работы по дисциплине 'Разработка мобильных приложений'"/>
+            <Label Grid.Row="2">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Разработчик: " FontAttributes="Bold" />
+                        <Span Text="Леоненко Роман " />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Label Grid.Row="3">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Учебная группа: " FontAttributes="Bold" />
+                        <Span Text="241-3211" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

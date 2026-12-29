@@ -1,0 +1,48 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WebInterface.Views.EditorPage"
+             Title="EditorPage">
+    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*" HorizontalOptions="Start" VerticalOptions="Start" Margin="50">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="onRootTap"/>
+        </Grid.GestureRecognizers>
+        <Grid ColumnDefinitions="Auto,Auto, *" RowDefinitions="Auto" ColumnSpacing="30" Grid.Row="0" Grid.Column="0" Margin="10">
+            <Button Grid.Column="0" Text="Выбрать всё" IsEnabled="True" x:Name="ChooseAllButton" HorizontalOptions="Start" Clicked="ClickedChooseAllImages"/>
+            <Button Grid.Column="1" Text="Отменить всё" IsEnabled="False" x:Name="CancelAllButton" HorizontalOptions="Start" Clicked="ClickedCancelAllImages"/>
+            <Label Grid.Column="2" Text="Выбрано 0 элементов" x:Name="elementNumberLabel" HorizontalOptions="End" VerticalTextAlignment="Center" ></Label>
+        </Grid>
+        <CollectionView x:Name="FilesContainer"
+            ItemsSource="{Binding files.files}"
+            MaximumWidthRequest="900"
+            MaximumHeightRequest="700"
+            SelectionMode="Multiple"
+            SelectionChanged="OnSelectionChanged"
+                        RemainingItemsThreshold="5"  Grid.Row="1" Grid.Column="0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical"
+                        Span="4"
+                        HorizontalItemSpacing="25"
+                        VerticalItemSpacing="25"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+                        <Image Source="{Binding FullName}"
+                    HeightRequest="120"
+                    WidthRequest="120"
+                    Aspect="AspectFill"/>
+                        <Label Grid.Row="1" Text="{Binding Name}" IsVisible="{Binding IsHidden}"
+                    HorizontalTextAlignment="Center"/>
+                        <Entry IsVisible="{Binding IsVisible}" Text="{Binding Name}" x:Name="577d435e-78f7-4f05-844b-42c2b8fb3f52" Unfocused="outFocusedEntry" ReturnType="Done" Grid.Row="1"/>
+                        <FlyoutBase.ContextFlyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Изменить имя" Clicked="RenameFile"/>
+                                <MenuFlyoutItem Text="Удалить" Clicked="RemoveFile"/>
+                            </MenuFlyout>
+                        </FlyoutBase.ContextFlyout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
